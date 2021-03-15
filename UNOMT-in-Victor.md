@@ -32,3 +32,19 @@ BUILD_TEST=0 BUILD_BINARY=0 USE_MPI=1 python setup.py install
 ```bash
 export LD_LIBRARY_PATH=/N/u2/v/vlabeyko/sandbox/UNOMT/cylon_source/cylon/build/arrow/install/lib64:/N/u2/v/vlabeyko/sandbox/UNOMT/cylon_source/cylon/build/lib:$LD_LIBRARY_PATH
 ```
+
+# Run UNO with Pandas
+
+```bash
+git clone git@github.com:vibhatha/Benchmarks.git
+git checkout loocv_pandas
+python unoMT_baseline_pytorch.py --resp_val_start_epoch 2 --epochs 5
+```
+
+# Run with UNO Cylon Pytorch MPI
+
+```bash
+git clone git@github.com:vibhatha/Benchmarks.git
+git checkout loocv_cylon_torch_dist_mpi
+mpirun -n 4 python unoMT_baseline_pytorch.py --resp_val_start_epoch 2 --epochs 5
+```
