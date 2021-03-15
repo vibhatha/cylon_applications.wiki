@@ -16,6 +16,7 @@
 git clone --recursive https://github.com/pytorch/pytorch
 cd pytorch
 # if you are updating an existing checkout
+git checkout 1.7
 git submodule sync
 git submodule update --init --recursive
 pip3 install mkl
