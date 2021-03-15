@@ -6,7 +6,7 @@
 
 # Notes in Installation
 
-1. Check GCC compiler path (set them manually as CMAKE args)
+1. Check GCC compiler path (set them manually as CMAKE args) (make sure to load the latest GCC via `module load`)
 2. Numpy version must be 1.19.1
 3. Install Cyon first and then Pytorch
 
