@@ -1,0 +1,50 @@
+```
+def test_file_shuffle():
+    path = "/home/vibhatha/sandbox/UNO/Benchmarks/Data/Pilot1/raw/rescaled_combined_single_drug_growth"
+
+    df = pd.read_csv(path, sep='\t')
+    df = df.sample(frac=1)
+
+    df.to_csv("/home/vibhatha/sandbox/UNO/Benchmarks/Data/Pilot1/raw"
+              "/rescaled_combined_single_drug_growth_shuffle", sep=',', index=False)
+
+
+def test_split_files():
+    import os
+    path = '/home/vibhatha/data/uno_mt/small_data'
+
+    files = os.listdir(path)
+    delimiters = ["\t", "\t", "\t", "\t", "\t", "\t"]
+    print(files)
+    num_processes = 4
+    for file in files:
+        file_path = os.path.join(path, file)
+        new_file_path = os.path.join(path, file+"_shuffle")
+
+        df = pd.read_csv(file_path, sep='\t')
+        df = df.sample(frac=1)
+
+        num_samples = df.shape[0]
+        samples_per_proc = num_samples // num_processes
+        for proc_num in range(num_processes):
+            start = proc_num * samples_per_proc
+            end = start + samples_per_proc
+            df_partition = df.iloc[start: end]
+            df.to_csv(new_file_path+str(proc_num), sep=',', index=False)
+
+
+
+def test_torch_cylon():
+    from pycylon.net import MPIConfig
+    import torch.distributed as dist
+    mpi_config = MPIConfig()
+    world_size = int(os.environ['OMPI_COMM_WORLD_SIZE'])
+    rank = int(os.environ['OMPI_COMM_WORLD_RANK'])
+    dist.init_process_group("mpi", rank=rank, world_size=world_size)
+    ctx = CylonContext(config=mpi_config, distributed=True)
+
+    print(dist.get_rank(), dist.get_world_size())
+
+
+test_torch_cylon()
+```
