@@ -1,4 +1,4 @@
-```
+```python
 def test_file_shuffle():
     path = "/home/vibhatha/sandbox/UNO/Benchmarks/Data/Pilot1/raw/rescaled_combined_single_drug_growth"
 
