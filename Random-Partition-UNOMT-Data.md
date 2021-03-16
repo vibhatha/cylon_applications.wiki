@@ -1,3 +1,8 @@
+## Note
+
+Consider `pan_drugs_dragon7_PFP.tsv` and `pan_drugs_dragon7_ECFP.tsv` ignore the header and do the shuffle and split ops. 
+The current code doesn't take that into consideration. 
+
 ```python
 def test_file_shuffle():
     path = "/home/vibhatha/sandbox/UNO/Benchmarks/Data/Pilot1/raw/rescaled_combined_single_drug_growth"
