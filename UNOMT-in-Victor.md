@@ -48,3 +48,10 @@ git clone git@github.com:vibhatha/Benchmarks.git
 git checkout loocv_cylon_torch_dist_mpi
 mpirun -n 4 python unoMT_baseline_pytorch.py --resp_val_start_epoch 2 --epochs 5
 ```
+
+# OPENMPI Configs for IB
+
+```bash
+export OMPI_MCA_btl_openib_allow_ib=1
+export OMPI_MCA_btl_openib_if_include="mlx4_0:1"
+```
