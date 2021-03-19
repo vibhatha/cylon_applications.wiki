@@ -56,6 +56,10 @@ export OMPI_MCA_btl_openib_allow_ib=1
 export OMPI_MCA_btl_openib_if_include="mlx4_0:1"
 ```
 
+```bash
+mpirun -n 2 --hostfile hostfile_victor --mca btl_openib_allow_ib 1 ~/sandbox/UNOMT/cylon_source/cylon/ENVCYLON/bin/python3 unoMT_baseline_pytorch.py --resp_val_start_epoch 2 --epochs 5
+```
+
 # Updated build.sh
 
 ```bash
