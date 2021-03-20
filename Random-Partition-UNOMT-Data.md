@@ -4,20 +4,32 @@ Consider `pan_drugs_dragon7_PFP.tsv` and `pan_drugs_dragon7_ECFP.tsv` ignore the
 The current code doesn't take that into consideration. 
 
 ```python
+"""
+Assume this script is within the raw data folder.
+"""
+
 import pandas as pd
+import os
 
-def test_split_files():
+path = '/home/vibhatha/github/forks/Benchmarks/Data/Pilot1/raw'
+num_procs = 4
+partition_sub_dir = str(num_procs)
+
+if not os.path.exists(partition_sub_dir):
+	os.mkdir(partition_sub_dir)
+
+save_path = '/home/vibhatha/github/forks/Benchmarks/Data/Pilot1/raw/' + partition_sub_dir
+
+def test_split_files_1():
     import os
-    path = '/home/vibhatha/data/uno_mt/small_data'
-
     files = os.listdir(path)
     files = ['pan_drugs_dragon7_PFP.tsv', 'pan_drugs_dragon7_ECFP.tsv']
     delimiters = ["\t", "\t", "\t", "\t", "\t", "\t"]
     print(files)
-    num_processes = 4
+    num_processes = num_procs
     for file in files:
         file_path = os.path.join(path, file)
-        new_file_path = os.path.join(path, file+"_shuffle")
+        new_file_path = os.path.join(save_path, file+"_shuffle")
 
         df = pd.read_csv(file_path, sep='\t',skiprows=1)
         df = df.sample(frac=1)
@@ -33,17 +45,15 @@ def test_split_files():
 
 def test_split_files_2():    
     import os
-    path = '/home/vibhatha/data/uno_mt/small_data'
-
     files = os.listdir(path)
-    files = ['pan_drugs_dragon7_descriptors.tsv', 'combined_rnaseq_data_lincs1000_combat', 'combined_cl_metadata', 'combined.panther.targets']
+    files = ['pan_drugs_dragon7_descriptors.tsv', 'combined_rnaseq_data_lincs1000_combat', 'combined_cl_metadata', 'combined.panther.targets', 'rescaled_combined_single_drug_growth']
 
     delimiters = ["\t", "\t", "\t", "\t", "\t", "\t"]
     print(files)
-    num_processes = 4
+    num_processes = num_procs
     for file in files:
         file_path = os.path.join(path, file)
-        new_file_path = os.path.join(path, file+"_shuffle")
+        new_file_path = os.path.join(save_path, file+"_shuffle")
 
         df = pd.read_csv(file_path, sep='\t')
         df = df.sample(frac=1)
@@ -55,11 +65,11 @@ def test_split_files_2():
             end = start + samples_per_proc
             df_partition = df.iloc[start: end]
             df_partition.to_csv(new_file_path+str(proc_num), sep=',', index=False)
+            
 
 
-test_split_files()
+test_split_files_1()
 test_split_files_2()
-
 ```
 
 ## Torch with Cylon
