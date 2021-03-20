@@ -10,6 +10,12 @@
 2. Numpy version must be 1.19.1
 3. Install Cyon first and then Pytorch
 
+## Install Cylon 
+
+```bash
+./build.sh -pyenv ENVCYLON -bpath /N/u2/v/vlabeyko/sandbox/UNOMT/cylon_source/cylon/build --cpp --release --test --python --pytest --cmake-flags "-D CMAKE_C_COMPILER=/opt/gcc-10.1.0/bin/gcc -D CMAKE_CXX_COMPILER=/opt/gcc-10.1.0/bin/c++"
+```
+
 ## How to Install PyTorch
 
 ```bash
