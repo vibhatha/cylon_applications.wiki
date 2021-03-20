@@ -12,13 +12,13 @@ import pandas as pd
 import os
 
 path = '/home/vibhatha/github/forks/Benchmarks/Data/Pilot1/raw'
-num_procs = 4
+num_procs = 2
 partition_sub_dir = str(num_procs)
 
 if not os.path.exists(partition_sub_dir):
 	os.mkdir(partition_sub_dir)
 
-save_path = '/home/vibhatha/github/forks/Benchmarks/Data/Pilot1/raw/' + partition_sub_dir
+save_path = path + '/' + partition_sub_dir
 
 def test_split_files_1():
     import os
