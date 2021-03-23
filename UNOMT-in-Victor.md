@@ -35,8 +35,16 @@ BUILD_TEST=0 BUILD_BINARY=0 USE_MPI=1 python setup.py install
 
 # Set Up Bash Path
 
+## When Building from C++ Arrow Source
+
 ```bash
 export LD_LIBRARY_PATH=/N/u2/v/vlabeyko/sandbox/UNOMT/cylon_source/cylon/build/arrow/install/lib64:/N/u2/v/vlabeyko/sandbox/UNOMT/cylon_source/cylon/build/lib:$LD_LIBRARY_PATH
+```
+
+## When Building with PyArrow Source
+
+```bash
+export LD_LIBRARY_PATH=/N/u2/v/vlabeyko/sandbox/UNOMT/cylon_source/cylon/ENVCYLON/lib/python3.7/site-packages/pyarrow:/N/u2/v/vlabeyko/sandbox/UNOMT/cylon_source/cylon/build/lib:$LD_LIBRARY_PATH
 ```
 
 # Run UNO with Pandas
