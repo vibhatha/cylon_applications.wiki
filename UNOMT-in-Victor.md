@@ -70,6 +70,12 @@ export OMPI_MCA_btl_openib_allow_ib=1
 export OMPI_MCA_btl_openib_if_include="mlx4_0:1"
 ```
 
+# MPI Runtime configs
+
+```bash
+mpirun --map-by node --report-bindings -mca btl vader,tcp,openib,self -mca btl_tcp_if_include enp175s0f0 --mca btl_openib_allow_ib 1 --bind-to core --bind-to socket --hostfile nodes -np 64 script.py
+```
+
 ```bash
 mpirun -n 2 --hostfile hostfile_victor --mca btl_openib_allow_ib 1 ~/sandbox/UNOMT/cylon_source/cylon/ENVCYLON/bin/python3 unoMT_baseline_pytorch.py --resp_val_start_epoch 2 --epochs 5
 ```
