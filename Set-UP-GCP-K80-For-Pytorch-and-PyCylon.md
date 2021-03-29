@@ -1,8 +1,8 @@
-sudo apt-get update
-sudo apt-get install net-tools
-mkdir source
-cd source/
-mkdir cylon_source
+- sudo apt-get update
+- sudo apt-get install net-tools
+- mkdir source
+- cd source/
+- mkdir cylon_source
 cd ..
 mkdir software
 cd software/
