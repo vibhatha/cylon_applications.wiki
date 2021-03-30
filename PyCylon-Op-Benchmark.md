@@ -1,54 +1,51 @@
 Filter Ops
 ----------
-isin
+1. isin
 
 
 Math Ops
 ---------
-add
-sub
-mul
-div
+1. add
+2. sub
+3. mul
+4. div
 
 Comparator Ops
 --------------
-lt
-gt
-le
-ge
-ne
-eq
+1. lt
+2. gt
+3. le
+4. ge
+5. ne
+6. eq
 
 Null Handling
 -------------
-
-DropNa
-FillNa
-IsNa
-IsNull
-NotNa
-NotNull
+1. DropNa
+2. FillNa
+3. IsNa
+4. IsNull
+5. NotNa
+6. NotNull
 
 Relational Algebra
 ------------------
-
-Join 
-Union
-Differene
-Intersect
+1. Join 
+2. Union
+3. Differene
+4. Intersect
 
 Indexing
 -------------
-
-Set_Index
-Loc
+1. Set_Index
+2. Loc
 
 Duplicate Handling
 -------------------
-unique
+1. unique
 
 
 Map 
 -------
-applymap
+1. applymap
 
