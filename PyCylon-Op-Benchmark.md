@@ -10,7 +10,7 @@ Math Ops
 3. mul
 4. div
 
-Comparator Ops
+Comparator Ops [DONE]
 --------------
 1. lt
 2. gt
