@@ -1,6 +1,6 @@
 Filter Ops
 ----------
-1. isin
+1. isin [DONE]
 
 
 Math Ops
@@ -37,12 +37,12 @@ Relational Algebra
 
 Indexing
 -------------
-1. Set_Index
-2. Loc
+1. Set_Index [DONE]
+2. Loc [DONE]
 
 Duplicate Handling
 -------------------
-1. unique
+1. unique [DONE]
 
 
 Map 
