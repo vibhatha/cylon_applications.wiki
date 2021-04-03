@@ -3,7 +3,7 @@ Filter Ops
 1. isin [DONE]
 
 
-Math Ops
+Math Ops [DONE]
 ---------
 1. add
 2. sub
@@ -19,7 +19,7 @@ Comparator Ops [DONE]
 5. ne
 6. eq
 
-Null Handling
+Null Handling [DONE]
 -------------
 1. DropNa
 2. FillNa
@@ -35,12 +35,12 @@ Relational Algebra
 3. Differene
 4. Intersect
 
-Indexing
+Indexing [DONE]
 -------------
 1. Set_Index [DONE]
 2. Loc [DONE]
 
-Duplicate Handling
+Duplicate Handling [DONE]
 -------------------
 1. unique [DONE]
 
