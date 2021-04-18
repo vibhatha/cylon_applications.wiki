@@ -59,6 +59,7 @@ print(result)
 ## SSH Tunnelling to the Dask Dashboard
 
 ```bash
+ssh -L 8787:v-014:8787 -i ~/.ssh/id_rsa vlabeyko@victor.futuresystems.org
 ```
 
 # References
